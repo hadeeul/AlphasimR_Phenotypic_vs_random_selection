@@ -14,6 +14,16 @@ Evaluating phenotypic trends in livestock requires accounting for non-genetic fa
   2. **Phenotypic Selection:** Candidates are ranked on observed ADG, selecting the top 20 males and top 200 females as parents for the next generation.
 
 ---
+## Repository Structure
+
+* [`phn_rnd_sim.R`](phn_rnd_sim.R) — Main `AlphaSimR` simulation and `ggplot2` visualization script
+* [`parameters.md`](parameters.md) — Literature references for trait and population parameters
+* [`README.md`](README.md) — Project overview, methodology, and usage guide
+* [`LICENSE`](LICENSE) — MIT License details
+* [`expected_output/`](expected_output/) — Generated simulation outputs and summary notes
+  * [`comparison_avg_phenotype.csv`](expected_output/comparison_avg_phenotype.csv) — Generation-wise average ADG table across 20 replicates
+  * [`comparison_avg_phenotype.png`](expected_output/comparison_avg_phenotype.png) — High-resolution line plot comparing Random vs. Phenotypic selection
+  * [`description.md`](expected_output/description.md) — Summary description of the output files
 
 ## Genetic & Simulation Parameters
 
@@ -80,16 +90,6 @@ Running the script automatically creates the output directory and exports two fi
 
 ---
 
-## Repository Structure
-
-    ├── simulation.R                  # Main AlphaSimR simulation and plotting script
-    ├── parameters.md                 # Literature references for trait & population parameters
-    ├── README.md                     # Project documentation
-    └── results/
-        ├── comparison_avg_phenotype.csv
-        └── comparison_avg_phenotype.png
-
----
 
 ## License
 
