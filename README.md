@@ -34,7 +34,7 @@ The phenotypic variance (`Vp`) is partitioned into additive genetic (`Va`), mate
 | **Genome Architecture** | — | `10 Chr` | 1,000 segregating sites & 100 QTLs per chromosome |
 | **Simulation Replicates** | `nRuns` | `20` | Independent simulation runs averaged for final output |
 
-> **Note:** Detailed literature sources for the biological parameters are documented in `parameters.md`.
+**Note:** Detailed literature sources for the biological parameters are documented in [`parameters.md`](parameters.md).
 
 ---
 
