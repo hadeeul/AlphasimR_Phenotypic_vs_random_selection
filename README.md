@@ -1,2 +1,96 @@
-# AlphasimR_Phenotypic_vs_random_selection
-Stochastic R simulation using AlphaSimR to compare Random Mating vs. Phenotypic Selection(3-random,7-phenotypic) for Average Daily Gain (ADG) across 10 generations(20 replicates), accounting for sex effects and maternal common environmental variance.
+# Quantitative Genetics Simulation: Random Mating vs. Phenotypic Selection
+
+An R-based stochastic simulation project using **`AlphaSimR`** to evaluate the genetic and phenotypic response of **Average Daily Gain (ADG)** in Black Bengal goats under two breeding strategies: **Random Mating** and **Mass (Phenotypic) Selection**, accounting for sex differences and maternal Common Environmental Effects (CEE).
+
+---
+
+## Overview
+
+In animal breeding programs, selecting superior parents based on phenotype accelerates genetic gain, though maternal common environmental effects can mask true additive genetic merit. This simulation models a livestock breeding population over **10 discrete generations** across **20 Monte Carlo replicates**:
+
+* **Generations 0–3 (Burn-in / Base Phase):** Both scenarios share an identical population undergoing random mating to establish baseline structure and pedigree relationships.
+* **Generations 4–10 (Divergent Breeding Phase):** The population splits into two parallel lines:
+  1. **Random Selection:** Parents are chosen at random.
+  2. **Phenotypic Selection:** Top-performing males and females are selected based on observed ADG phenotypes.
+
+---
+
+## Genetic & Simulation Parameters
+
+The phenotypic variance (`Vp`) is partitioned into additive genetic (`Va`), maternal common environmental (`Vc`), and residual environmental (`Ve`) components:
+
+`P = mu + Sex + A + C + E`
+
+| Parameter | Symbol | Value | Description |
+| :--- | :---: | :---: | :--- |
+| **Population Mean** | `mu` | `26.47` | Baseline average daily gain (ADG, g/day) |
+| **Sex Effect** | `sex_diff` | `+5.47` | Additional ADG effect applied to males |
+| **Phenotypic SD** | `sd_p` | `11.63` | Standard deviation (`Vp = 135.26`) |
+| **Narrow-Sense Heritability** | `h2` | `0.30` | Proportion of variance due to additive genetics (`Va = 0.30 * Vp`) |
+| **Common Environment Ratio** | `c2` | `0.10` | Proportion of variance due to dam/maternal effect (`Vc = 0.10 * Vp`) |
+| **Selected Males / Gen** | `nMale` | `20` | Number of sires selected per generation |
+| **Selected Females / Gen** | `nFemale` | `200` | Number of dams selected per generation (10 dams per sire) |
+| **Progeny per Mating** | `noOffspring` | `4` | Offspring produced per dam (`N = 800` individuals/gen) |
+| **Genome Architecture** | — | `10 Chr` | 1,000 segregating sites & 100 QTLs per chromosome |
+| **Simulation Replicates** | `nRuns` | `20` | Independent stochastic runs averaged for final output |
+
+> **Note:** Detailed literature sources for the biological parameters are documented in `parameters.md`.
+
+---
+
+## Methodology & Code Structure
+
+1. **Founder Population (`runMacs2`):** Generates 500 historical founder individuals across 10 chromosomes (`histNe = 1000`, `histGen = 1000`) with an additive genetic trait (`addTraitA`) and systematic sex assignment (`yes_sys`).
+2. **Phenotype Generation (`makepheno`):** Computes individual ADG by combining baseline mean (`mu`), male sex effect, true breeding value (`gv`), dam-specific common environmental effect (`C ~ N(0, Vc)`), and random residual error (`E ~ N(0, Ve)`).
+3. **Mating Design (`makenextgen` & `makephenogen`):**
+   * Uses a hierarchical mating design (`makeCross2`) where each of the 20 selected sires is mated to 10 unique dams (`200` matings total, yielding `800` progeny per generation).
+   * `makenextgen` samples parents randomly; `makephenogen` ranks candidates by phenotypic ADG and selects the top 20 males (top 5%) and top 200 females (top 50%).
+4. **Aggregation & Visualization:** Averages phenotypic trajectories across all 20 replicates from Generation 0 to 10 and plots the divergence starting at Generation 3.
+
+---
+
+## Prerequisites & Installation
+
+Ensure you have **R (>= 4.0)** installed along with the required packages:
+
+    install.packages(c("AlphaSimR", "ggplot2"))
+
+---
+
+## Usage
+
+1. Clone this repository:
+
+       git clone https://github.com/hadeeul/random-vs-phenotypic-selection.git
+       cd random-vs-phenotypic-selection
+
+2. Update the output directory path (`out_dir`) in the R script if needed (currently set to `"B:/my project/random_vs_phenotypic"`).
+3. Run the simulation script in R or RStudio:
+
+       source("simulation.R")
+
+---
+
+## Outputs
+
+Running the script automatically creates the output directory and exports two files:
+
+* **`comparison_avg_phenotype.csv`**: A summary table containing the mean ADG across 20 replicates for Generations `0` through `10` under both selection regimes.
+* **`comparison_avg_phenotype.png`**: A high-resolution (`300 dpi`) line plot comparing genetic/phenotypic trends over generations, with a vertical dashed marker at **Generation 3** indicating the onset of phenotypic selection.
+
+---
+
+## Repository Structure
+
+    ├── simulation.R                  # Main AlphaSimR simulation and plotting script
+    ├── parameters.md                 # Literature references for trait & population parameters
+    ├── README.md                     # Project documentation
+    └── results/
+        ├── comparison_avg_phenotype.csv
+        └── comparison_avg_phenotype.png
+
+---
+
+## License
+
+This project is licensed under the MIT License. See the `LICENSE` file for details.
