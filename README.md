@@ -2,7 +2,7 @@
 
 An R-based simulation project using **`AlphaSimR`** to evaluate the **average phenotypic response** of **Average Daily Gain (ADG)** in Black Bengal goats under two breeding strategies: **Random Mating** and **Mass (Phenotypic) Selection**, accounting for sex differences and maternal Common Environmental Effects (CEE).
 
----
+
 
 ## Overview
 
@@ -13,7 +13,7 @@ Evaluating phenotypic trends in livestock requires accounting for non-genetic fa
   1. **Random Selection (Control):** Sires and dams are sampled without regard to performance.
   2. **Phenotypic Selection:** Candidates are ranked on observed ADG, selecting the top 20 males and top 200 females as parents for the next generation.
 
----
+
 ## Repository Structure
 
 * [`phn_rnd_sim.R`](phn_rnd_sim.R) — Main `AlphaSimR` simulation and `ggplot2` visualization script
@@ -46,7 +46,7 @@ The phenotypic variance (`Vp`) is partitioned into additive genetic (`Va`), mate
 
 **Note:** Detailed literature sources for the biological parameters are documented in [`parameters.md`](parameters.md).
 
----
+
 
 ## Methodology & Code Structure
 
@@ -57,7 +57,7 @@ The phenotypic variance (`Vp`) is partitioned into additive genetic (`Va`), mate
    * `makenextgen` samples parents randomly; `makephenogen` ranks candidates by phenotypic ADG and selects the top 20 males (top 5%) and top 200 females (top 50%).
 4. **Aggregation & Visualization:** Averages phenotypic trajectories across all 20 replicates from Generation 0 to 10 and plots the divergence starting at Generation 3.
 
----
+
 
 ## Prerequisites & Installation
 
@@ -65,7 +65,7 @@ Ensure you have **R (>= 4.0)** installed along with the required packages:
 
     install.packages(c("AlphaSimR", "ggplot2"))
 
----
+
 
 ## Usage
 
@@ -79,7 +79,7 @@ Ensure you have **R (>= 4.0)** installed along with the required packages:
 
        source("simulation.R")
 
----
+
 
 ## Outputs
 
@@ -88,7 +88,7 @@ Running the script automatically creates the output directory and exports two fi
 * **`comparison_avg_phenotype.csv`**: A summary table containing the mean ADG across 20 replicates for Generations `0` through `10` under both selection regimes.
 * **`comparison_avg_phenotype.png`**: A high-resolution (`300 dpi`) line plot comparing average phenotypic trends over generations, with a vertical dashed marker at **Generation 3** indicating the onset of phenotypic selection.
 
----
+
 
 
 ## License
