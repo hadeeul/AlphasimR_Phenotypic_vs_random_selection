@@ -1,17 +1,17 @@
 # Quantitative Genetics Simulation: Random Mating vs. Phenotypic Selection
 
-An R-based stochastic simulation project using **`AlphaSimR`** to evaluate the genetic and phenotypic response of **Average Daily Gain (ADG)** in Black Bengal goats under two breeding strategies: **Random Mating** and **Mass (Phenotypic) Selection**, accounting for sex differences and maternal Common Environmental Effects (CEE).
+An R-based simulation project using **`AlphaSimR`** to evaluate the **average phenotypic response** of **Average Daily Gain (ADG)** in Black Bengal goats under two breeding strategies: **Random Mating** and **Mass (Phenotypic) Selection**, accounting for sex differences and maternal Common Environmental Effects (CEE).
 
 ---
 
 ## Overview
 
-In animal breeding programs, selecting superior parents based on phenotype accelerates genetic gain, though maternal common environmental effects can mask true additive genetic merit. This simulation models a livestock breeding population over **10 discrete generations** across **20 Monte Carlo replicates**:
+Evaluating phenotypic trends in livestock requires accounting for non-genetic factors—such as sex differences and maternal common environmental effects—that can influence phenotypic selection decisions. This simulation tracks a closed Black Bengal goat population over **10 discrete generations** across **20 independent replicates** to compare average phenotypic performance:
 
-* **Generations 0–3 (Burn-in / Base Phase):** Both scenarios share an identical population undergoing random mating to establish baseline structure and pedigree relationships.
-* **Generations 4–10 (Divergent Breeding Phase):** The population splits into two parallel lines:
-  1. **Random Selection:** Parents are chosen at random.
-  2. **Phenotypic Selection:** Top-performing males and females are selected based on observed ADG phenotypes.
+* **Generations 0–3 (Shared Base Phase):** Both lines originate from the same randomly mated population to establish baseline allele frequencies and pedigree structure.
+* **Generations 4–10 (Divergent Selection Phase):** The population branches into two parallel breeding schemes:
+  1. **Random Selection (Control):** Sires and dams are sampled without regard to performance.
+  2. **Phenotypic Selection:** Candidates are ranked on observed ADG, selecting the top 20 males and top 200 females as parents for the next generation.
 
 ---
 
@@ -32,7 +32,7 @@ The phenotypic variance (`Vp`) is partitioned into additive genetic (`Va`), mate
 | **Selected Females / Gen** | `nFemale` | `200` | Number of dams selected per generation (10 dams per sire) |
 | **Progeny per Mating** | `noOffspring` | `4` | Offspring produced per dam (`N = 800` individuals/gen) |
 | **Genome Architecture** | — | `10 Chr` | 1,000 segregating sites & 100 QTLs per chromosome |
-| **Simulation Replicates** | `nRuns` | `20` | Independent stochastic runs averaged for final output |
+| **Simulation Replicates** | `nRuns` | `20` | Independent simulation runs averaged for final output |
 
 > **Note:** Detailed literature sources for the biological parameters are documented in `parameters.md`.
 
@@ -76,7 +76,7 @@ Ensure you have **R (>= 4.0)** installed along with the required packages:
 Running the script automatically creates the output directory and exports two files:
 
 * **`comparison_avg_phenotype.csv`**: A summary table containing the mean ADG across 20 replicates for Generations `0` through `10` under both selection regimes.
-* **`comparison_avg_phenotype.png`**: A high-resolution (`300 dpi`) line plot comparing genetic/phenotypic trends over generations, with a vertical dashed marker at **Generation 3** indicating the onset of phenotypic selection.
+* **`comparison_avg_phenotype.png`**: A high-resolution (`300 dpi`) line plot comparing average phenotypic trends over generations, with a vertical dashed marker at **Generation 3** indicating the onset of phenotypic selection.
 
 ---
 
